@@ -1,4 +1,4 @@
-namespace core;
+namespace os_systemd_core;
 
 import std;
 

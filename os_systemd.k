@@ -1,7 +1,7 @@
 namespace os_systemd;
 
 import std;
-import .internal.core;
+import .internal.os_systemd_core;
 
 struct UnitStatus {
     ok:          bool = false,
@@ -21,7 +21,7 @@ fn read_unit(systemd_present: bool, unit_name: const u8[:], active_code: i64) ->
     if !systemd_present {
         return UnitStatus { ok: false, rc: 1, .. };
     }
-    if !core::has_unit_suffix(unit_name) {
+    if !os_systemd_core::has_unit_suffix(unit_name) {
         return UnitStatus { ok: false, rc: 2, .. };
     }
     if active_code < 1 || active_code > 3 {
