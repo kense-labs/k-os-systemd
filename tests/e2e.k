@@ -10,5 +10,8 @@ fn main() {
     assert(os_systemd::systemd_diagnostic(bad.rc) == "invalid systemd unit name suffix");
 
     assert(!os_systemd::read_unit(false, "kchat.service", 1).ok);
+    assert(os_systemd::systemd_diagnostic(99) == "invalid unit active state code");
+    let e3 = os_systemd::read_unit(true, "kchat.service", 9);
+    assert(!e3.ok && e3.rc == 3);
     print("E2E OK");
 }
