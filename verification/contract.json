@@ -1,0 +1,8 @@
+{
+  "scope": "systemd 单元状态读取器，仅在 Linux+systemd 宿主下启用，校验单元名后缀（.service/.socket/.timer）与活动状态。",
+  "domain": "systemd 可用性、单元名后缀与活动态共 32 组单元读取校验。",
+  "mutant": [
+    "    if !core::has_unit_suffix(unit_name) {",
+    "    if unit_name.len == 0 {"
+  ]
+}
