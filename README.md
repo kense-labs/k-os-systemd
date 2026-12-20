@@ -1,6 +1,6 @@
 # k-os-systemd
 
-K1071 · 单元状态读取 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1071 · 单元状态读取 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 systemd 单元状态读取器，仅在 Linux+systemd 宿主下启用，校验单元名后缀（.service/.socket/.timer）与活动状态。
 
@@ -11,7 +11,7 @@ systemd 单元状态读取器，仅在 Linux+systemd 宿主下启用，校验单
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import os_systemd;`：
 
 ```sh
-k add kense-labs/k-os-systemd --version "^0.1.0"
+k add kense-labs/k-os-systemd --version "^0.1.1"
 k lock
 k audit
 ```

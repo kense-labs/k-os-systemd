@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `9989447ebd0bb22f131e0f77b6aa488cf47de7cc`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `0f9966fc52986167264bb8cca3b4420cc7a31c88`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为systemd 单元状态读取器，仅在 Linux+systemd 宿主下启用，校验单元名后缀（.service/.socket/.timer）与活动状态。
 - [独立判据及枚举](model.k) 生成 40 个观察值，期望为真的有 9 个，为假的有 31 个。
 - 输入边界为systemd 可用性、单元名后缀与活动态共 32 组单元读取校验。
-- 契约文件 SHA-256 为 `addeb88b33b077f025115e19cf48657f636ddba07322729fb85afe09f260a7ea`。
+- 契约文件 SHA-256 为 `f81bb801fdb877a8878450fb555bd07c794e8212afbfaff9b6e543e031f77b32`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `    if !core::has_unit_suffix(unit_name) {` 改为 `    if unit_name.len == 0 {` 后，第 33 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `    if !os_systemd_core::has_unit_suffix(unit_name) {` 改为 `    if unit_name.len == 0 {` 后，第 33 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
