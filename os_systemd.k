@@ -10,14 +10,14 @@ struct UnitStatus {
     name_len:    i64  = 0,
 }
 
-fn systemd_diagnostic(rc: i64) -> const u8[:] {
+inline fn systemd_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "systemd not running on this host"; }
     if rc == 2 { return "invalid systemd unit name suffix"; }
     return "invalid unit active state code";
 }
 
-fn read_unit(systemd_present: bool, unit_name: const u8[:], active_code: i64) -> UnitStatus {
+inline fn read_unit(systemd_present: bool, unit_name: const u8[:], active_code: i64) -> UnitStatus {
     if !systemd_present {
         return UnitStatus { ok: false, rc: 1, .. };
     }
