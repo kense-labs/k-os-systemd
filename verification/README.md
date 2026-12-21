@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `d78a4983c3a4acb57134a98e9505005029eef9cd`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `3a9cd459371d097832bea0db59dfd00129118cf5`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为systemd 单元状态读取器，仅在 Linux+systemd 宿主下启用，校验单元名后缀（.service/.socket/.timer）与活动状态。
 - [独立判据及枚举](model.k) 生成 40 个观察值，期望为真的有 9 个，为假的有 31 个。
 - 输入边界为systemd 可用性、单元名后缀与活动态共 32 组单元读取校验。
